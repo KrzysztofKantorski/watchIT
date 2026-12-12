@@ -133,6 +133,10 @@ public class Movie {
             throw new IllegalArgumentException("Incorrect movie title");
         }
 
+        if(genre == null || genre.isBlank() || genre.length() > 100){
+            throw new IllegalArgumentException("Incorrect movie genre");
+        }
+
         if(description.length() > 300)
         {
             throw new IllegalArgumentException("Incorrect movie description");
