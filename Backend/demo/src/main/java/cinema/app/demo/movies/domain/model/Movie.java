@@ -137,7 +137,7 @@ public class Movie {
             throw new IllegalArgumentException("Incorrect movie genre");
         }
 
-        if(description.length() > 300)
+        if(description.length() > 5000)
         {
             throw new IllegalArgumentException("Incorrect movie description");
         }

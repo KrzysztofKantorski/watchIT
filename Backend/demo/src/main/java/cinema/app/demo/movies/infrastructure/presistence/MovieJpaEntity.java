@@ -20,7 +20,7 @@ public class MovieJpaEntity {
     @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 
-    @Column(name = "title", nullable = false, length = 255)
+    @Column(name = "title", nullable = false, length = 200)
     private String title;
 
     @Column(name = "description", columnDefinition = "TEXT")
