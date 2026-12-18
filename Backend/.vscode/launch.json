@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "DemoApplication",
+      "request": "launch",
+      "mainClass": "cinema.app.demo.DemoApplication",
+      "projectName": "cinema.app-demo",
+      "cwd": "${workspaceFolder}/demo",
+      "envFile": "${workspaceFolder}/demo/.env"
+    }
+  ]
+}
