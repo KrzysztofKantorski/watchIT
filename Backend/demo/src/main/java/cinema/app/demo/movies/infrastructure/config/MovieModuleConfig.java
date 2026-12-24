@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Configuration;
 
 import cinema.app.demo.movies.application.usecase.CreateMovieUseCase;
 import cinema.app.demo.movies.application.usecase.DeleteMovieUseCase;
+import cinema.app.demo.movies.application.usecase.GenreService;
 import cinema.app.demo.movies.application.usecase.GetMovieUseCase;
 import cinema.app.demo.movies.application.usecase.UpdateMovieUseCase;
 import cinema.app.demo.movies.domain.port.GenreRepositoryPort;
@@ -35,5 +36,14 @@ public class MovieModuleConfig {
     @Bean
     public GetMovieUseCase getMovieUseCase(MovieRepositoryPort movieRepositoryPort) {
         return new GetMovieUseCase(movieRepositoryPort);
+    }
+
+
+
+    //Genres
+    @Bean
+    public GenreService genreService(GenreRepositoryPort genreRepositoryPort)
+    {
+        return new GenreService(genreRepositoryPort);
     }
 }

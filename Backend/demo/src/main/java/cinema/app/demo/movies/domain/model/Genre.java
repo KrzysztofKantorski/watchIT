@@ -17,7 +17,7 @@ public class Genre {
 
 
     //create method
-    public static Genre create(UUID id, String name)
+    public static Genre create(String name)
     {
         return new Genre(UUID.randomUUID(), name);
     }
@@ -30,7 +30,7 @@ public class Genre {
 
 
     //Update genre name
-    public void updateGenre(String name)
+    public void updateName(String name)
     {
         setGenreData(name);
     }

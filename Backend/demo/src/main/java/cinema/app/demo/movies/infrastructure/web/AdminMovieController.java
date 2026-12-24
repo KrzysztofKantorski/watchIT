@@ -22,9 +22,9 @@ import cinema.app.demo.movies.application.usecase.DeleteMovieUseCase;
 import cinema.app.demo.movies.application.usecase.GetMovieUseCase;
 import cinema.app.demo.movies.application.usecase.UpdateMovieUseCase;
 import cinema.app.demo.movies.domain.model.Movie;
-import cinema.app.demo.movies.infrastructure.web.dto.CreateMovieRequest;
-import cinema.app.demo.movies.infrastructure.web.dto.MovieResponse;
-import cinema.app.demo.movies.infrastructure.web.dto.UpdateMovieRequest;
+import cinema.app.demo.movies.infrastructure.web.dto.Request.CreateMovieRequest;
+import cinema.app.demo.movies.infrastructure.web.dto.Request.UpdateMovieRequest;
+import cinema.app.demo.movies.infrastructure.web.dto.Response.MovieResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -80,6 +80,7 @@ public class AdminMovieController {
     {
         CreateMovieCommand command = new CreateMovieCommand(
             request.title(),
+            request.genreIds(),
             request.description(),
             request.durationMinutes(),
             request.ageRating(),
@@ -113,6 +114,7 @@ public class AdminMovieController {
         UpdateMovieCommand command = new UpdateMovieCommand(
             movieId,
             request.title(),
+            request.genreIds(),
             request.description(),
             request.durationMinutes(),
             request.ageRating(),

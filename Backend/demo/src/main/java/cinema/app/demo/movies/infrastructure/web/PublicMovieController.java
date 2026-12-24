@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import cinema.app.demo.movies.application.usecase.GetMovieUseCase;
-import cinema.app.demo.movies.infrastructure.web.dto.MovieResponse;
+import cinema.app.demo.movies.infrastructure.web.dto.Response.MovieResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
