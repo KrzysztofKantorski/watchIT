@@ -25,7 +25,6 @@ public class UpdateMovieUseCase {
             command.title(),
             command.description(),
             command.durationMinutes(),
-            command.genre(),
             command.ageRating(),
             command.trailerUrl(),
             command.posterUrl(),

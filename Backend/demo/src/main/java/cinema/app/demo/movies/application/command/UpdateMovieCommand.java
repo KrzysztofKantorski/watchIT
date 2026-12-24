@@ -10,7 +10,6 @@ public record UpdateMovieCommand(
     String title,
     String description,
     int durationMinutes,
-    String genre,
     AgeRating ageRating,
     String trailerUrl,
     String posterUrl,

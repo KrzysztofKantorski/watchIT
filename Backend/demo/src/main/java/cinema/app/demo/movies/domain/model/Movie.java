@@ -2,6 +2,7 @@ package cinema.app.demo.movies.domain.model;
 
 import java.time.Instant;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 
 public class Movie {
@@ -9,9 +10,9 @@ public class Movie {
     
     private final UUID id;
     private String title;
+    private Set<UUID> genreIds;
     private String description;
     private int durationMinutes;
-    private String genre;
     private AgeRating ageRating;
     private String trailerUrl;
     private String posterUrl;
@@ -27,7 +28,6 @@ public class Movie {
         String title,
         String description,
         int durationMinutes,
-        String genre,
         AgeRating ageRating,
         String trailerUrl,
         String posterUrl,
@@ -40,7 +40,7 @@ public class Movie {
         this.createdAt = Objects.requireNonNull(createdAt, "Icorrect movie date");
         this.updatedAt = Objects.requireNonNull(updatedAt, "Icorrect movie updated date");
 
-        setDetails(title, description, durationMinutes, genre, ageRating, trailerUrl, posterUrl, active);
+        setDetails(title, description, durationMinutes, ageRating, trailerUrl, posterUrl, active);
     }
 
 
@@ -51,7 +51,6 @@ public class Movie {
         String title,
         String description,
         int durationMinutes,
-        String genre,
         AgeRating ageRating,
         String trailerUrl,
         String posterUrl
@@ -63,7 +62,6 @@ public class Movie {
             title,
             description,
             durationMinutes,
-            genre,
             ageRating,
             trailerUrl,
             posterUrl,
@@ -80,7 +78,6 @@ public class Movie {
         String title,
         String description,
         int durationMinutes,
-        String genre,
         AgeRating ageRating,
         String trailerUrl,
         String posterUrl,
@@ -91,7 +88,7 @@ public class Movie {
     {
         return new Movie(
             id, title, description, durationMinutes, 
-            genre, ageRating, trailerUrl, posterUrl, 
+            ageRating, trailerUrl, posterUrl, 
             active, createdAt, updatedAt
         );
     }
@@ -104,14 +101,14 @@ public class Movie {
         String title,
         String description,
         int durationMinutes,
-        String genre,
         AgeRating ageRating,
         String trailerUrl,
         String posterUrl,
         boolean active
     )
     {
-        setDetails(title, description, durationMinutes, genre, ageRating, trailerUrl, posterUrl, active);
+        setDetails(title, description, durationMinutes, 
+        ageRating, trailerUrl, posterUrl, active);
         this.updatedAt = Instant.now();
     }
 
@@ -121,7 +118,6 @@ public class Movie {
         String title, 
         String description, 
         int durationMinutes, 
-        String genre, 
         AgeRating ageRating, 
         String trailerUrl,
         String posterUrl,
@@ -133,11 +129,8 @@ public class Movie {
             throw new IllegalArgumentException("Incorrect movie title");
         }
 
-        if(genre == null || genre.isBlank() || genre.length() > 100){
-            throw new IllegalArgumentException("Incorrect movie genre");
-        }
 
-        if(description.length() > 5000)
+        if(description.length() > 5000 || description == null)
         {
             throw new IllegalArgumentException("Incorrect movie description");
         }
@@ -154,7 +147,6 @@ public class Movie {
         this.title = title.trim();
         this.description = description.trim();
         this.durationMinutes = durationMinutes;
-        this.genre = genre.trim();
         this.ageRating = ageRating;
         this.trailerUrl = trailerUrl;
         this.posterUrl = posterUrl;
@@ -170,7 +162,6 @@ public class Movie {
     public String getTitle() {return title;}
     public String getDescription() { return description; }
     public int getDurationMinutes() { return durationMinutes; }
-    public String getGenre() { return genre; }
     public AgeRating getAgeRating() { return ageRating; }
     public String getTrailerUrl() { return trailerUrl; }
     public String getPosterUrl() { return posterUrl; }

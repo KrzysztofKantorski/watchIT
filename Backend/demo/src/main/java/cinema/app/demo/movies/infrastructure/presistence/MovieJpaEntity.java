@@ -29,9 +29,6 @@ public class MovieJpaEntity {
     @Column(name = "duration_minutes", nullable = false)
     private int durationMinutes;
 
-    @Column(name = "genre", nullable = false, length = 100)
-    private String genre;
-
     @Enumerated(EnumType.STRING)
     @Column(name = "age_rating", nullable = false, length = 20)
     private AgeRating ageRating;
@@ -64,7 +61,7 @@ public class MovieJpaEntity {
 
     public MovieJpaEntity(
         UUID id, String title, String description, int durationMinutes,
-        String genre, AgeRating ageRating, String trailerUrl,
+        AgeRating ageRating, String trailerUrl,
         String posterUrl, boolean active, Instant createdAt, Instant updatedAt
     ) 
     {
@@ -72,7 +69,6 @@ public class MovieJpaEntity {
         this.title = title;
         this.description = description;
         this.durationMinutes = durationMinutes;
-        this.genre = genre;
         this.ageRating = ageRating;
         this.trailerUrl = trailerUrl;
         this.posterUrl = posterUrl;
@@ -88,7 +84,6 @@ public class MovieJpaEntity {
     public String getTitle() { return title; }
     public String getDescription() { return description; }
     public int getDurationMinutes() { return durationMinutes; }
-    public String getGenre() { return genre; }
     public AgeRating getAgeRating() { return ageRating; }
     public String getTrailerUrl() { return trailerUrl; }
     public String getPosterUrl() { return posterUrl; }

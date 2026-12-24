@@ -8,7 +8,6 @@ public record CreateMovieCommand(
     String title, 
     String description,
     int durationMinutes,
-    String genre,
     AgeRating ageRating,
     String trailerUrl,
     String posterUrl

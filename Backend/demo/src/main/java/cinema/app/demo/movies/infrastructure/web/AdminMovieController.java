@@ -82,7 +82,6 @@ public class AdminMovieController {
             request.title(),
             request.description(),
             request.durationMinutes(),
-            request.genre(),
             request.ageRating(),
             request.trailerUrl(),
             request.posterUrl()
@@ -116,7 +115,6 @@ public class AdminMovieController {
             request.title(),
             request.description(),
             request.durationMinutes(),
-            request.genre(),
             request.ageRating(),
             request.trailerUrl(),
             request.posterUrl(),
