@@ -1,6 +1,8 @@
 package cinema.app.demo.movies.infrastructure.presistence;
 
 import java.time.Instant;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 import cinema.app.demo.movies.domain.model.AgeRating;
@@ -8,7 +10,11 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 
 
@@ -48,7 +54,14 @@ public class MovieJpaEntity {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-
+    //Many-to-many relation with genres
+    @ManyToMany(fetch = FetchType.EAGER) 
+    @JoinTable(
+        name = "movie_genres",
+        joinColumns = @JoinColumn(name = "movie_id"),
+        inverseJoinColumns = @JoinColumn(name = "genre_id")
+    )
+    private Set<GenreJpaEntity> genres = new HashSet<>();
 
 
     //Required by JPA
@@ -60,13 +73,14 @@ public class MovieJpaEntity {
 
 
     public MovieJpaEntity(
-        UUID id, String title, String description, int durationMinutes,
+        UUID id, String title, Set<GenreJpaEntity> genres, String description, int durationMinutes,
         AgeRating ageRating, String trailerUrl,
         String posterUrl, boolean active, Instant createdAt, Instant updatedAt
     ) 
     {
         this.id = id;
         this.title = title;
+        this.genres = genres != null ? genres : new HashSet<>();
         this.description = description;
         this.durationMinutes = durationMinutes;
         this.ageRating = ageRating;
@@ -82,6 +96,7 @@ public class MovieJpaEntity {
     //Getters
     public UUID getId() { return id; }
     public String getTitle() { return title; }
+    public Set<GenreJpaEntity> getGenres() { return genres; }
     public String getDescription() { return description; }
     public int getDurationMinutes() { return durationMinutes; }
     public AgeRating getAgeRating() { return ageRating; }

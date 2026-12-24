@@ -2,6 +2,7 @@ package cinema.app.demo.movies.infrastructure.presistence;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 import org.springframework.stereotype.Repository;
@@ -55,6 +56,16 @@ public class GenrePersistenceAdapter implements GenreRepositoryPort{
 
 
     @Override
+    public List<Genre> findAllByIds(Set<UUID> ids) {
+
+
+        return jpaRepository.findAllById(ids).stream()
+            .map(this::toDomain)
+            .toList();
+    }
+
+
+    @Override
     @Transactional
     public void deleteById(UUID id) {
         jpaRepository.deleteById(id);
@@ -69,4 +80,8 @@ public class GenrePersistenceAdapter implements GenreRepositoryPort{
     {
         return Genre.reconstitute(entity.getId(), entity.getName());
     }
+
+
+
+    
 }

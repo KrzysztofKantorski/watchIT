@@ -7,6 +7,7 @@ import cinema.app.demo.movies.application.usecase.CreateMovieUseCase;
 import cinema.app.demo.movies.application.usecase.DeleteMovieUseCase;
 import cinema.app.demo.movies.application.usecase.GetMovieUseCase;
 import cinema.app.demo.movies.application.usecase.UpdateMovieUseCase;
+import cinema.app.demo.movies.domain.port.GenreRepositoryPort;
 import cinema.app.demo.movies.domain.port.MovieRepositoryPort;
 
 
@@ -17,13 +18,13 @@ import cinema.app.demo.movies.domain.port.MovieRepositoryPort;
 public class MovieModuleConfig {
 
     @Bean
-    public CreateMovieUseCase createMovieUseCase(MovieRepositoryPort movieRepositoryPort) {
-        return new CreateMovieUseCase(movieRepositoryPort);
+    public CreateMovieUseCase createMovieUseCase(MovieRepositoryPort movieRepositoryPort, GenreRepositoryPort genreRepositoryPort) {
+        return new CreateMovieUseCase(movieRepositoryPort, genreRepositoryPort);
     }
 
     @Bean
-    public UpdateMovieUseCase updateMovieUseCase(MovieRepositoryPort movieRepositoryPort) {
-        return new UpdateMovieUseCase(movieRepositoryPort);
+    public UpdateMovieUseCase updateMovieUseCase(MovieRepositoryPort movieRepositoryPort, GenreRepositoryPort genreRepositoryPort) {
+        return new UpdateMovieUseCase(movieRepositoryPort, genreRepositoryPort);
     }
 
     @Bean

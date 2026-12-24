@@ -12,7 +12,7 @@ public interface SpringDataGenreRepository extends JpaRepository<GenreJpaEntity,
     @Query(value = 
         """
             SELECT g.* FROM genres g 
-            INNER JOIN movie_genres mg ON g.id == mg.genre_id
+            INNER JOIN movie_genres mg ON g.id = mg.genre_id
             WHERE mg.movie_id = :movieId
         """, 
         nativeQuery = true)

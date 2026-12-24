@@ -10,7 +10,7 @@ public class Movie {
     
     private final UUID id;
     private String title;
-    private Set<UUID> genreIds;
+    private Set<Genre> genres;
     private String description;
     private int durationMinutes;
     private AgeRating ageRating;
@@ -26,6 +26,7 @@ public class Movie {
     private Movie(
         UUID id,
         String title,
+        Set<Genre> genres,
         String description,
         int durationMinutes,
         AgeRating ageRating,
@@ -40,7 +41,7 @@ public class Movie {
         this.createdAt = Objects.requireNonNull(createdAt, "Icorrect movie date");
         this.updatedAt = Objects.requireNonNull(updatedAt, "Icorrect movie updated date");
 
-        setDetails(title, description, durationMinutes, ageRating, trailerUrl, posterUrl, active);
+        setDetails(title, genres, description, durationMinutes, ageRating, trailerUrl, posterUrl, active);
     }
 
 
@@ -49,6 +50,7 @@ public class Movie {
 
     public static Movie create(
         String title,
+        Set<Genre> genres,
         String description,
         int durationMinutes,
         AgeRating ageRating,
@@ -60,6 +62,7 @@ public class Movie {
         return new Movie(
             UUID.randomUUID(),
             title,
+            genres,
             description,
             durationMinutes,
             ageRating,
@@ -76,6 +79,7 @@ public class Movie {
     public static Movie reconstitute(
         UUID id,
         String title,
+        Set<Genre> genres,
         String description,
         int durationMinutes,
         AgeRating ageRating,
@@ -87,7 +91,7 @@ public class Movie {
     )
     {
         return new Movie(
-            id, title, description, durationMinutes, 
+            id, title, genres, description, durationMinutes, 
             ageRating, trailerUrl, posterUrl, 
             active, createdAt, updatedAt
         );
@@ -99,6 +103,7 @@ public class Movie {
     //Update movie data
     public void updateDetails(
         String title,
+        Set<Genre> genres,
         String description,
         int durationMinutes,
         AgeRating ageRating,
@@ -107,7 +112,7 @@ public class Movie {
         boolean active
     )
     {
-        setDetails(title, description, durationMinutes, 
+        setDetails(title, genres, description, durationMinutes, 
         ageRating, trailerUrl, posterUrl, active);
         this.updatedAt = Instant.now();
     }
@@ -116,6 +121,7 @@ public class Movie {
 
     private void setDetails(
         String title, 
+        Set<Genre> genres,
         String description, 
         int durationMinutes, 
         AgeRating ageRating, 
@@ -145,6 +151,7 @@ public class Movie {
         }
 
         this.title = title.trim();
+        this.genres = genres == null ? Set.of() : Set.copyOf(genres);
         this.description = description.trim();
         this.durationMinutes = durationMinutes;
         this.ageRating = ageRating;
@@ -160,6 +167,7 @@ public class Movie {
     //Getters
     public UUID getUuid() {return id;}
     public String getTitle() {return title;}
+    public Set<Genre> getGenres() { return genres; }
     public String getDescription() { return description; }
     public int getDurationMinutes() { return durationMinutes; }
     public AgeRating getAgeRating() { return ageRating; }
